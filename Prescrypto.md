@@ -23,7 +23,7 @@ Odooku fetches an Odoo repo as configured in `odooku.json`. Add-ons can also be 
   docker pull postgres:9.4
   ```
 
-- Download pgAdmin
+- (Optional) Download pgAdmin
 
   ```sh
   docker pull thajeztah/pgadmin4
@@ -35,7 +35,7 @@ Odooku fetches an Odoo repo as configured in `odooku.json`. Add-ons can also be 
   docker network create pg
   ```
 
-- Run PostgreSQL and (optionally) pgAdmin
+- Run PostgreSQL
 
   ```sh
   # postgres
@@ -45,10 +45,13 @@ Odooku fetches an Odoo repo as configured in `odooku.json`. Add-ons can also be 
     -e POSTGRES_DB=postgres \
     --name odoo_psql --net pg \
     postgres
-
-  # pgadmin
-  docker run -d -p 5050:5050 --name pgadmin --net pg thajeztah/pgadmin4
   ```
+
+- (Optional)  Run pgAdmin
+
+   ```sh
+   docker run -d -p 5050:5050 --name pgadmin --net pg thajeztah/pgadmin4
+   ```
 
 - (Optional) Open `http://<pgadmin ip>:5050/` and test the DB connection. The IP addresses of the Docker services can be found with:
 
@@ -101,6 +104,8 @@ Odooku fetches an Odoo repo as configured in `odooku.json`. Add-ons can also be 
   # -r is for PostgreSQL user, -w for password
   ./odoo-bin -r odoo -w odoo --db_host <postgres ip>
   ```
+
+- Open http://localhost:8069/ in a browser.
 
 ## Resources
 
