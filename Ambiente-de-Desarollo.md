@@ -1,8 +1,8 @@
 # Requisitos
 
-El ambiente de desarrollo requiere de Docker.
+## Docker
 
-## Mac
+### Mac
 
 1. Descargar [Docker for Mac][docker].
 
@@ -20,9 +20,33 @@ El ambiente de desarrollo requiere de Docker.
 
 1. Introducir contraseña.
 
+## LessCSS
+
+## Mac
+
+1. Instalar [node][node].
+
+```sh
+brew install node
+```
+
+2. Actualizar [npm][npm].
+
+```sh
+npm install --global npm
+```
+
+3. Instalar `lessc`
+
+```sh
+npm install --global less
+```
+
 # Herramientas Adicionales
 
-## Gestión gráfico de Docker
+## Gestión gráfica de PostgreSQL
+
+## Gestión gráfica de Docker
 
 Docker es una herramienta poderosa, pero complicada. El uso de un ambiente gráfico ayudara a diagnosticar y a entender el ambiente Docker de una manera sencilla. En este caso, utilizaremos [Portainer][portainer].
 
@@ -47,3 +71,5 @@ $ docker run -d -p 9000:9000 -v /var/run/docker.sock:/var/run/docker.sock portai
 [docker]: https://docs.docker.com/docker-for-mac/install/#what-to-know-before-you-install
 [hub]: https://hub.docker.com/
 [portainer]: https://portainer.io/
+[node]: http://nodejs.org/
+[npm]: https://www.npmjs.com/
