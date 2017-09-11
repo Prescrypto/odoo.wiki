@@ -37,17 +37,11 @@
     # PostgreSQL
     docker run -d \
       -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD=odoo -e POSTGRES_DB=postgres \
-      --name odoo_psql --net odoo \
+      --name odoo_psql --net odoo -p 5432:5432 \
       postgres:9.5
     ```
 
-7. Edita `rules.json` para remover la redirección de https.
-
-    ```json
-    {}
-    ```
-
-8. Obtener IP de PostgreSQL.
+7. Obtener IP de PostgreSQL.
 
     ```sh
     $ docker inspect odoo_psql | grep '"IPAddress"' 
@@ -56,13 +50,13 @@
     # PostgreSQL estaria en 172.18.0.2
     ```
 
-7. Correr Odoo local.
+8. Correr Odoo local.
 
     ```sh
     ./odoo-bin -r odoo -w odoo --db_host 172.18.0.2
     ```
 
-7. Abrir http://localhost:8069/ y siga las instrucciones en pantalla.
+9. Abrir http://localhost:8069/ y siga las instrucciones en pantalla.
 
 # Requisitos
 
