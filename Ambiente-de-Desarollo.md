@@ -1,8 +1,16 @@
 # Requisitos
 
-## Docker
+Odooku requiere de los siguientes requisitos instalados en su sistema:
 
-### Mac
+- [ ] Docker
+- [ ] Node
+- [ ] Less
+- [ ] Python
+- [ ] Odooku CLI
+
+### Docker
+
+**Mac**
 
 1. Descargar [Docker for Mac][docker].
 
@@ -20,31 +28,78 @@
 
 1. Introducir contraseña.
 
-## LessCSS
+### Node
 
-## Mac
+**Mac**
 
 1. Instalar [node][node].
 
 ```sh
-brew install node
+$ brew install node
 ```
 
 2. Actualizar [npm][npm].
 
 ```sh
-npm install --global npm
+$ npm install --global npm
 ```
 
-3. Instalar `lessc`
+### Less
+
+**Mac, Linux**
 
 ```sh
-npm install --global less
+$ npm install --global less
+```
+
+### Python
+
+**Mac**
+
+1. Instalar Python 2.7.10
+
+```sh
+$ brew install python
+```
+
+2. Instalar las dependencias de Python requeridas.
+
+```sh
+$ sudo easy_install pip virtualenv
+$ pip install --upgrade setuptools pip
+```
+
+### Odooku
+
+**Mac, Linux**
+
+1. Descargar el repositorio
+
+```sh
+$ git clone git@github.com:Prescrypto/odooku.git && cd oodoku
+```
+
+2. Crear ambiente de Python.
+
+```sh
+# Crear virtualenv
+$ virtualenv -p /usr/bin/python2.7 prescrypto
+
+# Activar virtualenv
+$ source prescrypto/bin/activate
+```
+
+3. Instalar herramienta de Odooku.
+
+```sh
+# Instalar Odooku
+$ pip install odooku
+
+# Instalar addons de Odooku
+$ pip install odooku-odoo-addons
 ```
 
 # Herramientas Adicionales
-
-## Gestión gráfica de PostgreSQL
 
 ## Gestión gráfica de Docker
 
