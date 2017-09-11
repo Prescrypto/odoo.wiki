@@ -66,7 +66,6 @@ Odooku requiere de los siguientes requisitos instalados en su sistema:
 - [ ] Node
 - [ ] Less
 - [ ] Python
-- [ ] Odooku CLI
 
 ### Docker
 
