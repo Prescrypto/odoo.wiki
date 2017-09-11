@@ -22,7 +22,7 @@ El ambiente de desarrollo requiere de Docker.
 
 # Herramientas Adicionales
 
-## Gestión de contenedores gráfico
+## Gestión gráfico de Docker
 
 Docker es una herramienta poderosa, pero complicada. El uso de un ambiente gráfico ayudara a diagnosticar y a entender el ambiente Docker de una manera sencilla. En este caso, utilizaremos [Portainer][portainer].
 
