@@ -20,6 +20,30 @@ El ambiente de desarrollo requiere de Docker.
 
 1. Introducir contraseña.
 
+# Herramientas Adicionales
+
+## Gestión de contenedores gráfico
+
+Docker es una herramienta poderosa, pero complicada. El uso de un ambiente gráfico ayudara a diagnosticar y a entender el ambiente Docker de una manera sencilla. En este caso, utilizaremos [Portainer][portainer].
+
+1. Abrir una terminal.
+
+2. Descargar la imagen.
+
+```sh
+$ docker pull portainer/portainer
+```
+
+3. Correr la aplicación.
+
+```sh
+$ docker run -d -p 9000:9000 -v /var/run/docker.sock:/var/run/docker.sock portainer/portainer
+```
+
+4. Abrir http://localhost:9000/ aplicación en un navegador.
+
+5. Seguir las indicaciones.
+
 [docker]: https://docs.docker.com/docker-for-mac/install/#what-to-know-before-you-install
 [hub]: https://hub.docker.com/
-
+[portainer]: https://portainer.io/
