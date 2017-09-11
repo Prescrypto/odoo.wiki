@@ -38,7 +38,7 @@
     docker run -d \
       -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD=odoo -e POSTGRES_DB=postgres \
       --name odoo_psql --net odoo -p 5432:5432 \
-      postgres:9.5
+      postgres:9.4
     ```
 
 7. Obtener IP de PostgreSQL.
