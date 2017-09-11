@@ -165,12 +165,43 @@ Docker es una herramienta poderosa, pero complicada. El uso de un ambiente gráf
     docker run -d -p 9000:9000 -v /var/run/docker.sock:/var/run/docker.sock portainer/portainer
     ```
 
-4. Abrir http://localhost:9000/ aplicación en un navegador.
+4. Abrir http://localhost:9000/ en un navegador.
 
 5. Seguir las indicaciones.
+
+## Gestión gráfica de PostgreSQL
+
+Instalaremos [pgAdmin 4][pgadmin] para administrar la base de datos local.
+
+1. Abrir una terminal.
+
+2. Descargar la imagen.
+
+    ```sh
+    docker pull thajeztah/pgadmin4
+    ```
+
+3. Correr la aplicación.
+
+    ```sh
+    docker run -d -p 5050:5050 --name pgadmin --net odoo thajeztah/pgadmin4
+    ```
+
+4. Abrir http://localhost:5050/ en un navegador.
+
+5. Conectarse a la base de datos. La dirección IP de PostgreSQL puede encontrarse de la siguiente forma. El usuario y contraseña son `odoo`.
+
+    ```sh
+    # PostgreSQL estaria en 172.18.0.2:5432
+    $ docker inspect postgres | grep '"IPAddress"' 
+                "IPAddress": "",
+                        "IPAddress": "172.18.0.2",
+    ```
+
 
 [docker]: https://docs.docker.com/docker-for-mac/install/#what-to-know-before-you-install
 [hub]: https://hub.docker.com/
 [portainer]: https://portainer.io/
 [node]: http://nodejs.org/
 [npm]: https://www.npmjs.com/
+[pgadmin]: https://www.pgadmin.org/
