@@ -1,6 +1,6 @@
 # Inicio
 
-1. Instalar [requisitos](#Requisitos).
+1. Instalar [requisitos](#requisitos).
 
 2. Abrir el directorio de Odooku en una terminal.
 
