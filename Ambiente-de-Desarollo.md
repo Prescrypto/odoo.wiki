@@ -2,44 +2,67 @@
 
 1. Instalar [requisitos](#requisitos).
 
-2. Abrir el directorio de Odooku en una terminal.
+2. Descargar el repositorio
 
     ```sh
-    cd ~/ruta/a/odooku
+    git clone git@github.com:Prescrypto/odoo.git && cd oodo
     ```
 
-3. Correr servicios requeridos en Docker.
+3. Crear ambiente de Python.
+
+    ```sh
+    # Crear virtualenv
+    virtualenv -p /usr/bin/python2.7 prescrypto
+
+    # Activar virtualenv
+    source prescrypto/bin/activate
+    ```
+
+4. Instalar dependencias de Python.
+
+    ```sh
+    # install requirements
+    pip install -r requirements.txt
+    ```
+
+5. Crear red compartida de Docker.
+
+    ```sh
+    docker network create odoo
+    ```
+
+6. Correr base de datos requerida por Odoo.
 
     ```sh
     # PostgreSQL
-    docker run --name postgres -p 5432:5432 -e POSTGRES_PASSWORD=odoo -e POSTGRES_USER=odoo -e POSTGRES_DB=postgres -d --net odoo postgres:9.5 
-
-    # Redis
-    docker run --name redis -p 6379:6379 -d --net odoo redis:latest
-
-    # S3 local
-    docker run --name s3 -p 4469:4469 -d --net odoo lphoward/fake-s3:latest -r /fakes3_root -p 4469 -H localhost
+    docker run -d \
+      -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD=odoo -e POSTGRES_DB=postgres \
+      --name odoo_psql --net odoo \
+      postgres:9.5
     ```
 
-4. Cargar valores de ambiente.
-
-    ```sh
-    source .env
-    ```
-
-5. Edita `rules.json` para remover la redirección de https.
+7. Edita `rules.json` para remover la redirección de https.
 
     ```json
     {}
     ```
 
-6. Correr Odoo local.
+8. Obtener IP de PostgreSQL.
 
     ```sh
-    odooku wsgi 8100 --dev
+    $ docker inspect odoo_psql | grep '"IPAddress"' 
+                "IPAddress": "",
+                        "IPAddress": "172.18.0.2",
+    # PostgreSQL estaria en 172.18.0.2
     ```
 
-7. Abrir http://localhost:8100/ y siga las instrucciones en pantalla.
+7. Correr Odoo local.
+
+    ```sh
+    ./odoo-bin -r odoo -w odoo --db_host 172.18.0.2
+    ```
+
+7. Abrir http://localhost:8069/ y siga las instrucciones en pantalla.
 
 # Requisitos
 
@@ -115,36 +138,6 @@ npm install --global less
     pip install --upgrade setuptools pip
     ```
 
-### Odooku
-
-**Mac, Linux**
-
-1. Descargar el repositorio
-
-    ```sh
-    git clone git@github.com:Prescrypto/odooku.git && cd oodoku
-    ```
-
-2. Crear ambiente de Python.
-
-    ```sh
-    # Crear virtualenv
-    virtualenv -p /usr/bin/python2.7 prescrypto
-
-    # Activar virtualenv
-    source prescrypto/bin/activate
-    ```
-
-3. Instalar herramienta de Odooku.
-
-    ```sh
-    # Instalar Odooku
-    pip install odooku
-
-    # Instalar addons de Odooku
-    pip install odooku-odoo-addons
-    ```
-
 # Herramientas Adicionales
 
 ## Gestión gráfica de Docker
@@ -189,14 +182,7 @@ Instalaremos [pgAdmin 4][pgadmin] para administrar la base de datos local.
 
 4. Abrir http://localhost:5050/ en un navegador.
 
-5. Conectarse a la base de datos. La dirección IP de PostgreSQL puede encontrarse de la siguiente forma. El usuario y contraseña son `odoo`.
-
-    ```sh
-    # PostgreSQL estaria en 172.18.0.2:5432
-    $ docker inspect postgres | grep '"IPAddress"' 
-                "IPAddress": "",
-                        "IPAddress": "172.18.0.2",
-    ```
+5. Conectarse a la base de datos.
 
 
 [docker]: https://docs.docker.com/docker-for-mac/install/#what-to-know-before-you-install
