@@ -4,40 +4,40 @@
 
 2. Abrir el directorio de Odooku en una terminal.
 
-```sh
-cd ~/ruta/a/odooku
-```
+    ```sh
+    cd ~/ruta/a/odooku
+    ```
 
 3. Correr servicios requeridos en Docker.
 
-```sh
-# PostgreSQL
-docker run --name postgres -p 5432:5432 -e POSTGRES_PASSWORD=odoo -e POSTGRES_USER=odoo -e POSTGRES_DB=postgres -d --net odoo postgres:9.5 
+    ```sh
+    # PostgreSQL
+    docker run --name postgres -p 5432:5432 -e POSTGRES_PASSWORD=odoo -e POSTGRES_USER=odoo -e POSTGRES_DB=postgres -d --net odoo postgres:9.5 
 
-# Redis
-docker run --name redis -p 6379:6379 -d --net odoo redis:latest
+    # Redis
+    docker run --name redis -p 6379:6379 -d --net odoo redis:latest
 
-# S3 local
-docker run --name s3 -p 4469:4469 -d --net odoo lphoward/fake-s3:latest -r /fakes3_root -p 4469 -H localhost
-```
+    # S3 local
+    docker run --name s3 -p 4469:4469 -d --net odoo lphoward/fake-s3:latest -r /fakes3_root -p 4469 -H localhost
+    ```
 
 4. Cargar valores de ambiente.
 
-```sh
-source .env
-```
+    ```sh
+    source .env
+    ```
 
 5. Edita `rules.json` para remover la redirección de https.
 
-```json
-{}
-```
+    ```json
+    {}
+    ```
 
 6. Correr Odoo local.
 
-```sh
-odooku wsgi 8100 --dev
-```
+    ```sh
+    odooku wsgi 8100 --dev
+    ```
 
 7. Abrir http://localhost:8100/ y siga las instrucciones en pantalla.
 
@@ -77,15 +77,15 @@ Odooku requiere de los siguientes requisitos instalados en su sistema:
 
 1. Instalar [node][node].
 
-```sh
-brew install node
-```
+    ```sh
+    brew install node
+    ```
 
 2. Actualizar [npm][npm].
 
-```sh
-npm install --global npm
-```
+    ```sh
+    npm install --global npm
+    ```
 
 ### Less
 
@@ -101,19 +101,19 @@ npm install --global less
 
 1. Instalar Python 2.7.10
 
-```sh
-brew install python
-```
+    ```sh
+    brew install python
+    ```
 
 2. Instalar las dependencias de Python requeridas.
 
-```sh
-# pip & virtualenv
-sudo easy_install pip virtualenv
+    ```sh
+    # pip & virtualenv
+    sudo easy_install pip virtualenv
 
-# setuptools & update pip
-pip install --upgrade setuptools pip
-```
+    # setuptools & update pip
+    pip install --upgrade setuptools pip
+    ```
 
 ### Odooku
 
@@ -121,29 +121,29 @@ pip install --upgrade setuptools pip
 
 1. Descargar el repositorio
 
-```sh
-git clone git@github.com:Prescrypto/odooku.git && cd oodoku
-```
+    ```sh
+    git clone git@github.com:Prescrypto/odooku.git && cd oodoku
+    ```
 
 2. Crear ambiente de Python.
 
-```sh
-# Crear virtualenv
-virtualenv -p /usr/bin/python2.7 prescrypto
+    ```sh
+    # Crear virtualenv
+    virtualenv -p /usr/bin/python2.7 prescrypto
 
-# Activar virtualenv
-source prescrypto/bin/activate
-```
+    # Activar virtualenv
+    source prescrypto/bin/activate
+    ```
 
 3. Instalar herramienta de Odooku.
 
-```sh
-# Instalar Odooku
-pip install odooku
+    ```sh
+    # Instalar Odooku
+    pip install odooku
 
-# Instalar addons de Odooku
-pip install odooku-odoo-addons
-```
+    # Instalar addons de Odooku
+    pip install odooku-odoo-addons
+    ```
 
 # Herramientas Adicionales
 
@@ -155,15 +155,15 @@ Docker es una herramienta poderosa, pero complicada. El uso de un ambiente gráf
 
 2. Descargar la imagen.
 
-```sh
-docker pull portainer/portainer
-```
+    ```sh
+    docker pull portainer/portainer
+    ```
 
 3. Correr la aplicación.
 
-```sh
-docker run -d -p 9000:9000 -v /var/run/docker.sock:/var/run/docker.sock portainer/portainer
-```
+    ```sh
+    docker run -d -p 9000:9000 -v /var/run/docker.sock:/var/run/docker.sock portainer/portainer
+    ```
 
 4. Abrir http://localhost:9000/ aplicación en un navegador.
 
