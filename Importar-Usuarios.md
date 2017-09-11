@@ -1,3 +1,5 @@
+# Timeouts
+
 El servidor esta configurado con Heroku, por lo cual esta frente un reverse proxy. Este mismo tiene un _timeout_  menor al de Odoo, por lo tanto las solicitudes que rebasan de cierta duración son desconectadas por el reverse proxy antes de concluir la operación.
 
 Para mitigar esto, se dividió el archivo completo en partes individuales, las cuales fueron importadas secuencialmente. Adjunto un script de bash con esta finalidad:
@@ -37,6 +39,10 @@ done
 rm $PWD/output.data
 ```
 
+# Limites
+
 Al momento de recibir más información, ya sea una lista más extensa o con columnas adicionales, se debe ajustar el limite de `125` filas por división. Por cada columna que se agrega, menos filas se pueden gestionar por división.
+
+# Actualización
 
 Afortunadamente, al volver a subir la información no se crean entradas duplicadas. El sistema de importación de Odoo verifica si el campo de `id` existe, en caso de que lo encuentre solo actualiza los valores al momento de importar en vez de crear entradas nuevas.
