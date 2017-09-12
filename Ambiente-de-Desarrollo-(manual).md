@@ -25,23 +25,17 @@
     pip install -r requirements.txt
     ```
 
-5. Crear red compartida de Docker.
-
-    ```sh
-    docker network create odoo
-    ```
-
-6. Correr base de datos requerida por Odoo.
+5. Correr base de datos requerida por Odoo.
 
     ```sh
     # PostgreSQL
     docker run -d \
       -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD=odoo -e POSTGRES_DB=postgres \
-      --name odoo_psql --net odoo -p 5432:5432 \
+      --name odoo_psql -p 5432:5432 \
       postgres:9.4
     ```
 
-7. Obtener IP de PostgreSQL.
+6. Obtener IP de PostgreSQL.
 
     ```sh
     $ docker inspect odoo_psql | grep '"IPAddress"' 
@@ -50,13 +44,13 @@
     # PostgreSQL estaria en 172.18.0.2
     ```
 
-8. Correr Odoo local.
+7. Correr Odoo local.
 
     ```sh
     ./odoo-bin -r odoo -w odoo --db_host 172.18.0.2
     ```
 
-9. Abrir http://localhost:8069/ y siga las instrucciones en pantalla.
+8. Abrir http://localhost:8069/ y siga las instrucciones en pantalla.
 
 # Requisitos
 
@@ -170,7 +164,7 @@ Instalaremos [pgAdmin 4][pgadmin] para administrar la base de datos local.
 3. Correr la aplicación.
 
     ```sh
-    docker run -d -p 5050:5050 --name pgadmin --net odoo thajeztah/pgadmin4
+    docker run -d -p 5050:5050 --name pgadmin thajeztah/pgadmin4
     ```
 
 4. Abrir http://localhost:5050/ en un navegador.
