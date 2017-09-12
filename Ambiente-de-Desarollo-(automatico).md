@@ -41,7 +41,7 @@ docker build -t prescrypto/odoo:1.0 .
 # autenticar con hub.docker.com
 docker login
 
-# cambiar 1.0 con la versión nueva
+# subir versión nueva a hub.docker.com
 docker push prescrypto/odoo
 ```
 
