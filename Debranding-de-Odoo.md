@@ -6,7 +6,7 @@
 
 1. Remover la _Activo_ de la busqueda.
 
-1. Buscar `Powered by` en el campo de busqueda.
+1. Escribir `Powered by` en el campo de busqueda.
 
 1. Del menú desplegado, escoja **Buscar _Estructura de la vista_ para: Powered by**.
 
