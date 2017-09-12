@@ -16,7 +16,7 @@
 
 # Operaciones comunes
 
-**Parar el servidor**
+**Detener el servidor**
 
 ```sh
 docker-compose down
