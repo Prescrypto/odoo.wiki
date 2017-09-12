@@ -28,6 +28,23 @@ docker-compose down
 docker-compose logs
 ```
 
+**Recrear contenedor**
+
+```sh
+# cambiar 1.0 con la versión nueva
+docker build -t prescrypto/odoo:1.0 .
+```
+
+**Actualizar contenedor**
+
+```sh
+# autenticar con hub.docker.com
+docker login
+
+# cambiar 1.0 con la versión nueva
+docker push prescrypto/odoo
+```
+
 # Herramientas adicionales
 
 ## Gestión gráfica de PostgreSQL
