@@ -1,44 +1,44 @@
 # Inicio
 
-1. Instalar [requisitos](#requisitos).
+1. Instalar [Docker for Mac][docker].
 
-2. Descargar el repositorio
+2. Inicializar el ambiente de desarrollo.
 
     ```sh
+    # descargar codigo fuente
     git clone git@github.com:Prescrypto/odoo.git && cd oodo
-    ```
 
-3. Levantar ambiente con `docker-compose`
-
-    ```sh
+    # crear ambiente de desarrollo
     docker-compose up -d
     ```
 
-# Requisitos
+3. Abrir http://localhost:8069/ en su navegador.
 
-### Docker
+# Operaciones comunes
 
-**Mac**
+**Parar el servidor**
 
-1. Descargar [Docker for Mac][docker].
-
-1. Abrir la descarga e instalar.
-
-1. Esperar a que termine de iniciar la maquina virtual.
-
-1. Crear una cuenta en [Docker Hub][hub].
-
-1. Iniciar sesión en la aplicación.
-
-1. Abrir una terminal y correr el comando `docker login`.
-
-1. Introducir el nombre de usuario (no el correo electrónico).
-
-1. Introducir contraseña.
-
+```sh
+docker-compose down
 ```
 
-# Herramientas Adicionales
+**Visualizar historial**
+
+```sh
+docker-compose logs
+```
+
+# Herramientas adicionales
+
+## Gestión gráfica de PostgreSQL
+
+[pgAdmin 4][pgadmin] viene incluido para administrar la base de datos local. Se puede encontrar en  http://localhost:5050/. Los valores para conectarse a la base de datos de la instalación de Odoo son los siguientes:
+
+- **Host name/address**: db
+
+- **Username**: odoo
+
+- **Password**: odoo
 
 ## Gestión gráfica de Docker
 
@@ -62,32 +62,6 @@ Docker es una herramienta poderosa, pero complicada. El uso de un ambiente gráf
 
 5. Seguir las indicaciones.
 
-## Gestión gráfica de PostgreSQL
-
-Instalaremos [pgAdmin 4][pgadmin] para administrar la base de datos local.
-
-1. Abrir una terminal.
-
-2. Descargar la imagen.
-
-    ```sh
-    docker pull thajeztah/pgadmin4
-    ```
-
-3. Correr la aplicación.
-
-    ```sh
-    docker run -d -p 5050:5050 --name pgadmin --net odoo thajeztah/pgadmin4
-    ```
-
-4. Abrir http://localhost:5050/ en un navegador.
-
-5. Conectarse a la base de datos.
-
-
 [docker]: https://docs.docker.com/docker-for-mac/install/#what-to-know-before-you-install
-[hub]: https://hub.docker.com/
 [portainer]: https://portainer.io/
-[node]: http://nodejs.org/
-[npm]: https://www.npmjs.com/
 [pgadmin]: https://www.pgadmin.org/
