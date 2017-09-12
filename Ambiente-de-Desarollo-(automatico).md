@@ -8,64 +8,13 @@
     git clone git@github.com:Prescrypto/odoo.git && cd oodo
     ```
 
-3. Crear ambiente de Python.
+3. Levantar ambiente con `docker-compose`
 
     ```sh
-    # Crear virtualenv
-    virtualenv -p /usr/bin/python2.7 prescrypto
-
-    # Activar virtualenv
-    source prescrypto/bin/activate
+    docker-compose up -d
     ```
-
-4. Instalar dependencias de Python.
-
-    ```sh
-    # install requirements
-    pip install -r requirements.txt
-    ```
-
-5. Crear red compartida de Docker.
-
-    ```sh
-    docker network create odoo
-    ```
-
-6. Correr base de datos requerida por Odoo.
-
-    ```sh
-    # PostgreSQL
-    docker run -d \
-      -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD=odoo -e POSTGRES_DB=postgres \
-      --name odoo_psql --net odoo -p 5432:5432 \
-      postgres:9.4
-    ```
-
-7. Obtener IP de PostgreSQL.
-
-    ```sh
-    $ docker inspect odoo_psql | grep '"IPAddress"' 
-                "IPAddress": "",
-                        "IPAddress": "172.18.0.2",
-    # PostgreSQL estaria en 172.18.0.2
-    ```
-
-8. Correr Odoo local.
-
-    ```sh
-    ./odoo-bin -r odoo -w odoo --db_host 172.18.0.2
-    ```
-
-9. Abrir http://localhost:8069/ y siga las instrucciones en pantalla.
 
 # Requisitos
-
-Odooku requiere de los siguientes requisitos instalados en su sistema:
-
-- [ ] Docker
-- [ ] Node
-- [ ] Less
-- [ ] Python
 
 ### Docker
 
@@ -87,49 +36,7 @@ Odooku requiere de los siguientes requisitos instalados en su sistema:
 
 1. Introducir contraseña.
 
-### Node
-
-**Mac**
-
-1. Instalar [node][node].
-
-    ```sh
-    brew install node
-    ```
-
-2. Actualizar [npm][npm].
-
-    ```sh
-    npm install --global npm
-    ```
-
-### Less
-
-**Mac, Linux**
-
-```sh
-npm install --global less
 ```
-
-### Python
-
-**Mac**
-
-1. Instalar Python 2.7.10
-
-    ```sh
-    brew install python
-    ```
-
-2. Instalar las dependencias de Python requeridas.
-
-    ```sh
-    # pip & virtualenv
-    sudo easy_install pip virtualenv
-
-    # setuptools & update pip
-    pip install --upgrade setuptools pip
-    ```
 
 # Herramientas Adicionales
 
