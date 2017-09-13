@@ -19,7 +19,7 @@
     docker exec -i -t 61fa1118aec5 /bin/bash
 
     # crear el esqueleto del modulo
-    /mnt/prescrypto-odoo/odoo-bin scaffold nombre-del-modulo /mnt/custom-addons
+    /mnt/prescrypto-odoo/odoo-bin scaffold nombre_del_modulo /mnt/custom-addons
     ```
 
 A partir de este punto se puede cerrar la sesión de bash. Ya se puede [activar el modulo](Instalación-de-Modulos#activación) dentro de Odoo. Dentro de `<repo>/prescrypto/` encontrara:
