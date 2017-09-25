@@ -12,10 +12,10 @@
 
     ```sh
     # Crear virtualenv
-    virtualenv -p /usr/bin/python2.7 prescrypto
+    virtualenv -p /usr/bin/python2.7 virtualenv
 
     # Activar virtualenv
-    source prescrypto/bin/activate
+    source virtualenv/bin/activate
     ```
 
 4. Instalar dependencias de Python.
@@ -47,7 +47,7 @@
 7. Correr Odoo local.
 
     ```sh
-    ./odoo-bin -r odoo -w odoo --db_host 172.18.0.2
+    ./odoo-bin -r odoo -w odoo --db_host 172.18.0.2 --addons-path=addons,prescrypto
     ```
 
 8. Abrir http://localhost:8069/ y siga las instrucciones en pantalla.
