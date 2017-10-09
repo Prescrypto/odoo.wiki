@@ -38,6 +38,7 @@
    ```
    CREATE DATABASE odoo;
    CREATE USER odoo WITH PASSWORD 'odoo';
+   ALTER USER odoo WITH SUPERUSER;
    GRANT ALL PRIVILEGES ON DATABASE odoo TO odoo;
    
   ``` 
