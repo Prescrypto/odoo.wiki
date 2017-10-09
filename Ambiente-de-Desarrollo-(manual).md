@@ -51,6 +51,7 @@
                         "IPAddress": "172.18.0.2",
     # PostgreSQL estaria en 172.18.0.2
     ```
+> Si tienes postgres local usa 127.0.0.1
 
 7. Correr Odoo local.
 
@@ -59,6 +60,12 @@
     ```
 
 8. Abrir http://localhost:8069/ y siga las instrucciones en pantalla.
+
+> Nota: Si no tienes el directorio de `./prescript/` tienes que usar los siguientes comandos
+```
+  git submodule update --init --recursive 
+```
+
 
 # Requisitos
 
