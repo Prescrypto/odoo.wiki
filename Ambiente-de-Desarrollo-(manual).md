@@ -34,6 +34,13 @@
       --name odoo_psql -p 5432:5432 \
       postgres:9.4
     ```
+> Si ya tienes Postgresql en tu maquina, crear database odoo y usuario con privilegios de super llamado odoo.
+   ```
+   CREATE DATABASE odoo;
+   CREATE USER odoo WITH PASSWORD 'odoo';
+   GRANT ALL PRIVILEGES ON DATABASE odoo TO odoo;
+   
+  ``` 
 
 6. Obtener IP de PostgreSQL.
 
